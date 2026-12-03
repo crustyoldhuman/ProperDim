@@ -250,14 +250,14 @@
 			</Border>
 			<StackPanel Margin="20,4,20,15">
 				<TextBlock Text="Time" Margin="0,0,0,6" FontWeight="SemiBold" FontSize="12" HorizontalAlignment="Center" />
-				<StackPanel Orientation="Horizontal" Margin="0,0,0,10" HorizontalAlignment="Center">
-					<ComboBox Name="HourBox" Width="65" SelectionChanged="TimeSelection_Changed" />
+								<StackPanel Orientation="Horizontal" Margin="0,0,0,10" HorizontalAlignment="Center">
+									<ComboBox Name="HourBox" Width="65" SelectionChanged="TimeSelection_Changed" PreviewMouseWheel="TimeBox_PreviewMouseWheel" />
 
-					<TextBlock Text=":" VerticalAlignment="Center" Margin="5,0,5,0" FontWeight="Bold" />
+									<TextBlock Text=":" VerticalAlignment="Center" Margin="5,0,5,0" FontWeight="Bold" />
 
-					<ComboBox Name="MinuteBox" Width="65" SelectionChanged="TimeSelection_Changed" />
+									<ComboBox Name="MinuteBox" Width="65" SelectionChanged="TimeSelection_Changed" PreviewMouseWheel="TimeBox_PreviewMouseWheel" />
 
-					<Border Name="AmPmContainer" Width="65" Margin="8,0,0,0" Background="#3E3E42" BorderThickness="1" CornerRadius="3">
+									<Border Name="AmPmContainer" Width="65" Margin="8,0,0,0" Background="#3E3E42" BorderThickness="1" CornerRadius="3">
 						<Border.Style>
 							<Style TargetType="Border">
 								<Setter Property="BorderBrush" Value="#3F3F46" />

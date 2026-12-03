@@ -381,6 +381,22 @@ public partial class ScheduleDialog : Window
 
 	private void TimeSelection_Changed(object sender, SelectionChangedEventArgs e) => ValidateTime();
 
+	private void TimeBox_PreviewMouseWheel(object sender, MouseWheelEventArgs e)
+	{
+		if (sender is ComboBox cb && !cb.IsDropDownOpen && cb.Items.Count > 0)
+		{
+			if (e.Delta > 0 && cb.SelectedIndex < cb.Items.Count - 1)
+			{
+				cb.SelectedIndex++;
+			}
+			else if (e.Delta < 0 && cb.SelectedIndex > 0)
+			{
+				cb.SelectedIndex--;
+			}
+			e.Handled = true;
+		}
+	}
+
 	private void AmPmRadio_Click(object sender, RoutedEventArgs e) => ValidateTime();
 
 	private void Is24hCheck_Changed(object sender, RoutedEventArgs e)
