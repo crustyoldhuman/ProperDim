@@ -108,4 +108,4 @@ The release page has two installation versions available: **Full** and **Lite**
 <p align="center">Microsoft Store: https://apps.microsoft.com/detail/9pk6cb35bsgd</p>
 
 ---
-*Created with love by [crustyoldhuman](https://github.com/crustyoldhuman)*
+*ProperDim was created with love by [crustyoldhuman](https://github.com/crustyoldhuman)*
