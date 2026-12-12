@@ -1,18 +1,19 @@
-Inno_FullySetup.iss
-Inno_LiteSetup.iss
-LICENSE
-ProperDim_FullFileIndex.txt
-PUBLISHandCOMPILEtoOUTPUT.ps1
-SideImage.bmp
-TopImage.bmp
+# Build outputs & installers
 Output/
+bin/
+obj/
+AppPackages/
+BundleArtifacts/
+
+# IDE & user-specific files
+.vs/
+*.user
+*.suo
+
+# Publish profiles & signing secrets
+/ProperDim/Properties/PublishProfiles/
+*.pfx
+*.snk
+
+# Packaging project (remove line below if tracking ProperDim.MSIXPackage source in repo)
 ProperDim.MSIXPackage/
-/ProperDim/Properties/PublishProfiles
-/ProperDim/bin
-/Inno_FullSetup.iss
-/ProperDim/.vs
-/ProperDim/obj
-.gitignore
-/.gitignore
-/ProperDim/ProperDim.csproj.user
-/License.txt

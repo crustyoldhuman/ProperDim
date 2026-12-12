@@ -288,6 +288,10 @@ Version 1.5.0	Finally added a proper update notifier system to
 		you will receive a one time pop-up message if a
 		new version is detected when it first boots. 
 
+Version 1.5.1	I added scroll wheel support to the time entry 
+		fields when adding or editing an event. Not sure
+		why this took me so long to think of.
+
 
 	   '///,\\\   Licensing & Support   ///,\\\'
              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -300,6 +304,61 @@ provided below to create an issue or start a topic in the
 discussions area. 
 
          https://github.com/crustyoldhuman/ProperDim 
+
+
+	     '///,\\\   Privacy Policy   ///,\\\'
+              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+       Privacy Policy for ProperDim By Kevin Stanislawski
+
+Last Updated: December 12, 2026
+
+1. Data Collection and Local Storage
+
+ProperDim ("the Application") is a local desktop utility designed to 
+manage screen brightness. The Application does not collect, transmit, or
+share any personal information, telemetry data, or device usage metrics
+with the developer or third parties. User preferences (settings.json) 
+and diagnostic crash/error logs are stored strictly locally on the 
+user's device and are never transmitted automatically.
+
+2. Network Access
+
+- Microsoft Store (MSIX) Version: Operates entirely offline and makes no 
+automatic network connections.
+- Standalone (GitHub / Installer) Version: On startup, the Application 
+performs a single automated HTTPS request to GitHub 
+(https://github.com/crustyoldhuman/ProperDim/releases/latest) solely 
+to check whether a newer release is available. No personal data is sent 
+by the Application, though standard network metadata (such as IP 
+address) is processed by GitHub under GitHub's Privacy Statement.
+- External Links: The application interface and installation wizard 
+include optional, user-initiated links to external websites (GitHub, 
+Twitch, YouTube, and PayPal). Opening these links launches the operating 
+system's default web browser and does not send tracking data from the 
+Application to the developer.
+
+3. System Permissions
+
+The Application utilizes standard Windows API calls to adjust display 
+brightness, register optional hotkeys, and render user interface 
+elements. As a packaged Win32 application on the Microsoft Store, it 
+requires the runFullTrust capability to interact with Windows display 
+APIs outside the standard AppContainer sandbox. This permission is used 
+strictly for core application functionality and is not used to access 
+personal files, camera, microphone, or location data.
+
+4. Changes to this Policy
+
+This Privacy Policy may be updated to reflect changes in the 
+Application's functionality or Microsoft Store policy requirements. 
+Any modifications will be published alongside the corresponding 
+application update.
+
+5. Contact Information
+
+If you have any questions or concerns about this privacy policy, please 
+contact the developer at crustyoldhuman (AT) protonmail.com.
 
 
 	     '///,\\\   Shameless Plugs   ///,\\\'
