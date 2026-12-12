@@ -18,6 +18,7 @@
 
 using System;
 using System.Diagnostics;
+using System.Reflection;
 using System.Windows;
 using System.Windows.Controls.Primitives;
 using System.Windows.Input;
@@ -31,8 +32,15 @@ public partial class AppInfoWindow : Window
 	private const double BaseHeight = 376.0;
 	private bool _isInitializing = true;
 
+	public string VersionText { get; }
+
 	public AppInfoWindow()
 	{
+		Version version = Assembly.GetExecutingAssembly().GetName().Version;
+		VersionText = version != null
+			? $"Version {(version.Revision > 0 ? version.ToString(4) : version.ToString(3))}"
+			: "Version Unknown";
+
 		NativeMethods.PrepareWindowForOS(this, "#252525");
 		InitializeComponent();
 		NativeMethods.ApplyWindows10Shadow(this);
