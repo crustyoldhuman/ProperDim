@@ -1,7 +1,7 @@
 [Setup]
 AppId={{C833898F-2127-4229-98A6-880053916964}
 AppName=ProperDim
-AppVersion=1.5.1
+AppVersion=1.5.2.0
 AppVerName=ProperDim
 AppPublisher=crustyoldhuman
 AppPublisherURL=https://www.twitch.tv/crustyoldhuman
@@ -31,7 +31,7 @@ WizardSizePercent=100
 Compression=lzma2
 SolidCompression=yes
 OutputDir=Output
-OutputBaseFilename=ProperDim_v1.5.1_Lite_Setup
+OutputBaseFilename=ProperDim_v1.5.2_Lite_Setup
 
 ; Icon Paths
 SetupIconFile=ProperDim\ProperDimIcon.ico
@@ -64,7 +64,7 @@ Name: "{autodesktop}\ProperDim"; Filename: "{app}\ProperDim.exe"; Tasks: desktop
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "Additional icons:"; Flags: unchecked
 
 [Messages]
-SetupWindowTitle=ProperDim v1.5.1 Lite Installation Guru
+SetupWindowTitle=ProperDim v1.5.2 Lite Installation Guru
 WelcomeLabel1=Get ready to dim. Properly!
 WelcomeLabel2=Today is a momentous day.%nUsing this installer is the first step towards changing your life. Towards dimming your display – properly – with ProperDim.%nMark the calendars. Your new life begins right meow.%n₍^. .^₎⟆%nBy the way...I know no one ever does this, but you should close other programs before using this installer. I know you won't. I see you.
 ClickNext=%nBash "Next" until ProperDim is ready to install. ↓↓↓

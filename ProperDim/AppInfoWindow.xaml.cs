@@ -115,6 +115,16 @@ public partial class AppInfoWindow : Window
 		try
 		{
 			string path = System.IO.Path.Combine(System.AppDomain.CurrentDomain.BaseDirectory, "ProperDim_README.txt");
+			if (!System.IO.File.Exists(path))
+			{
+				using System.IO.Stream stream = Assembly.GetExecutingAssembly().GetManifestResourceStream("ProperDim.ProperDim_README.txt");
+				if (stream != null)
+				{
+					path = System.IO.Path.Combine(System.IO.Path.GetTempPath(), "ProperDim_README.txt");
+					using System.IO.FileStream fs = System.IO.File.Create(path);
+					stream.CopyTo(fs);
+				}
+			}
 			Process.Start(new ProcessStartInfo(path) { UseShellExecute = true });
 		}
 		catch (System.Exception ex)

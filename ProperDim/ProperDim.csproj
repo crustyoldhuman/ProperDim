@@ -19,7 +19,6 @@
 		<AssemblyTitle>ProperDim</AssemblyTitle>
 		<ApplicationIcon>ProperDimIcon.ico</ApplicationIcon>
 		<ApplicationManifest>app.manifest</ApplicationManifest>
-		<IncludeAllContentForSelfExtract>true</IncludeAllContentForSelfExtract>
 		<Version>1.5.2.0</Version>
 		<AssemblyVersion>1.5.2.0</AssemblyVersion>
 		<FileVersion>1.5.2.0</FileVersion>
@@ -30,9 +29,10 @@
 	</ItemGroup>
 
 	<ItemGroup>
-	  <Content Include="ProperDim_README.txt">
-	    <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-	  </Content>
+		<Content Include="ProperDim_README.txt">
+			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
+		</Content>
+		<EmbeddedResource Include="ProperDim_README.txt" LogicalName="ProperDim.ProperDim_README.txt" />
 	</ItemGroup>
 
 	<ItemGroup>
