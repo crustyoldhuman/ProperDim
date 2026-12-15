@@ -53,7 +53,16 @@
 
 						<!-- CornerRadius removed because OpacityMask natively clips the curves perfectly -->
 						<Border Name="TitleBar" Grid.Row="0" Background="#1E1E1E" RenderOptions.ClearTypeHint="Enabled" MouseLeftButtonDown="TitleBar_MouseLeftButtonDown">
-							<TextBlock Name="TitleText" Foreground="#AAAAAA" FontSize="12" FontWeight="SemiBold" VerticalAlignment="Center" Margin="10,0" />
+							<StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="10,0">
+								<Viewbox x:Name="AlertIcon" Width="14" Height="14" Margin="0,0,6,0" VerticalAlignment="Center" Visibility="Collapsed">
+									<Canvas Width="16" Height="16">
+										<Path Data="M 7.15,2.1 C 7.53,1.45 8.47,1.45 8.85,2.1 L 14.85,12.6 C 15.23,13.27 14.75,14.1 13.98,14.1 L 2.02,14.1 C 1.25,14.1 0.77,13.27 1.15,12.6 Z" Fill="#E6A23C" />
+										<Rectangle Canvas.Left="7.25" Canvas.Top="5.2" Width="1.5" Height="4.6" RadiusX="0.75" RadiusY="0.75" Fill="#1E1E1E" />
+										<Ellipse Canvas.Left="7.1" Canvas.Top="11.0" Width="1.8" Height="1.8" Fill="#1E1E1E" />
+									</Canvas>
+								</Viewbox>
+								<TextBlock Name="TitleText" Foreground="#AAAAAA" FontSize="12" FontWeight="SemiBold" VerticalAlignment="Center" />
+							</StackPanel>
 						</Border>
 						<TextBlock Name="MessageText" Grid.Row="1" Foreground="White" TextWrapping="Wrap" Margin="15,6,15,2" TextAlignment="Center" VerticalAlignment="Center" />
 						<StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,0,0,4">

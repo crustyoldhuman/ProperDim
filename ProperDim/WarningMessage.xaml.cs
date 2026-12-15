@@ -28,13 +28,17 @@ public partial class WarningMessage : Window
 	public MessageBoxResult Result { get; private set; } = MessageBoxResult.No;
 	private bool _isInitializing = true;
 
-	private WarningMessage(string message, string title, bool isOkOnly, string customButtonText, string primaryButtonText = null, string secondaryButtonText = null)
+	private WarningMessage(string message, string title, bool isOkOnly, string customButtonText, string primaryButtonText = null, string secondaryButtonText = null, bool showAlertIcon = false)
 	{
 		NativeMethods.PrepareWindowForOS(this, "#2D2D2D");
 		InitializeComponent();
 		NativeMethods.ApplyWindows10Shadow(this);
 		MessageText.Text = message;
 		TitleText.Text = title;
+		if (showAlertIcon)
+		{
+			AlertIcon.Visibility = Visibility.Visible;
+		}
 
 		if (isOkOnly)
 		{
@@ -85,9 +89,9 @@ public partial class WarningMessage : Window
 		};
 	}
 
-	public static MessageBoxResult Show(Window owner, string message, string title, bool isOkOnly = false, string customButtonText = "OK", string primaryButtonText = null, string secondaryButtonText = null)
+	public static MessageBoxResult Show(Window owner, string message, string title, bool isOkOnly = false, string customButtonText = "OK", string primaryButtonText = null, string secondaryButtonText = null, bool showAlertIcon = false)
 	{
-		WarningMessage msgBox = new(message, title, isOkOnly, customButtonText, primaryButtonText, secondaryButtonText);
+		WarningMessage msgBox = new(message, title, isOkOnly, customButtonText, primaryButtonText, secondaryButtonText, showAlertIcon);
 
 		if (owner != null && owner.IsVisible)
 		{

@@ -115,10 +115,10 @@ public partial class App : Application
 				controlPanel.ShowControlPanel();
 			}
 
-			// 5. Check for updates (non-MSIX builds only)
+			// 5. Check for updates on startup and every 24 hours (non-MSIX builds only)
 			if (!NativeMethods.IsRunningAsMsix())
 			{
-				_ = UpdateChecker.CheckForUpdatesAsync();
+				UpdateChecker.Start();
 			}
 		}
 		catch (Exception ex)
@@ -130,6 +130,7 @@ public partial class App : Application
 
 	protected override void OnExit(ExitEventArgs e)
 	{
+		UpdateChecker.Stop();
 		if (_mutex != null)
 		{
 			try { _mutex.ReleaseMutex(); } catch { }

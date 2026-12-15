@@ -21,6 +21,7 @@ using System.Linq;
 using System.Net.Http;
 using System.Reflection;
 using System.Text.RegularExpressions;
+using System.Threading;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Threading;
@@ -31,10 +32,62 @@ public static partial class UpdateChecker
 {
 	private const string ReleasesLatestUrl = "https://github.com/crustyoldhuman/ProperDim/releases/latest";
 	private const string TagPathMarker = "/releases/tag/";
+	private static readonly TimeSpan CheckInterval = TimeSpan.FromHours(24);
+	private static readonly Lock _lifecycleLock = new();
+	private static CancellationTokenSource _cts;
 
-	public static async Task CheckForUpdatesAsync()
+	public static void Start()
 	{
 		if (NativeMethods.IsRunningAsMsix()) return;
+
+		CancellationToken token;
+		lock (_lifecycleLock)
+		{
+			if (_cts != null) return;
+			_cts = new CancellationTokenSource();
+			token = _cts.Token;
+		}
+
+		_ = RunPeriodicChecksAsync(token);
+	}
+
+	public static void Stop()
+	{
+		CancellationTokenSource cts;
+		lock (_lifecycleLock)
+		{
+			cts = _cts;
+			_cts = null;
+		}
+
+		if (cts != null)
+		{
+			try { cts.Cancel(); } catch { }
+			cts.Dispose();
+		}
+	}
+
+	private static async Task RunPeriodicChecksAsync(CancellationToken cancellationToken)
+	{
+		try
+		{
+			await CheckForUpdatesAsync(cancellationToken).ConfigureAwait(false);
+
+			using PeriodicTimer timer = new(CheckInterval);
+			while (await timer.WaitForNextTickAsync(cancellationToken).ConfigureAwait(false))
+			{
+				await CheckForUpdatesAsync(cancellationToken).ConfigureAwait(false);
+			}
+		}
+		catch (OperationCanceledException)
+		{
+			// Expected on shutdown
+		}
+	}
+
+	public static async Task CheckForUpdatesAsync(CancellationToken cancellationToken = default)
+	{
+		if (cancellationToken.IsCancellationRequested || NativeMethods.IsRunningAsMsix()) return;
 
 		try
 		{
@@ -47,7 +100,7 @@ public static partial class UpdateChecker
 			using HttpRequestMessage request = new(HttpMethod.Get, ReleasesLatestUrl);
 			request.Headers.UserAgent.ParseAdd($"ProperDim/{currentVersion}");
 
-			using HttpResponseMessage response = await client.SendAsync(request, HttpCompletionOption.ResponseHeadersRead).ConfigureAwait(false);
+			using HttpResponseMessage response = await client.SendAsync(request, HttpCompletionOption.ResponseHeadersRead, cancellationToken).ConfigureAwait(false);
 
 			int statusCode = (int)response.StatusCode;
 			if (statusCode < 300 || statusCode >= 400 || response.Headers.Location == null)
@@ -88,7 +141,7 @@ public static partial class UpdateChecker
 
 			await app.Dispatcher.InvokeAsync(() =>
 			{
-				if (NativeMethods.IsRunningAsMsix()) return;
+				if (cancellationToken.IsCancellationRequested || NativeMethods.IsRunningAsMsix()) return;
 				if (string.Equals(ConfigManager.Settings.LastNotifiedUpdateVersion, latestVersionKey, StringComparison.Ordinal))
 				{
 					return;
@@ -104,7 +157,8 @@ public static partial class UpdateChecker
 					"Hi. An updated version of ProperDim is available. It's been improved! Do you want to go to the update page now? This is a one time message.",
 					"ProperDim update detected!",
 					primaryButtonText: "Take me there",
-					secondaryButtonText: "I'll skip it");
+					secondaryButtonText: "I'll skip it",
+					showAlertIcon: true);
 
 				if (result == MessageBoxResult.Yes)
 				{
