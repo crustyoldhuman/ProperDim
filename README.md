@@ -87,20 +87,24 @@ The release page has two installation versions available: **Full** and **Lite**
 <p align="center"><i>After a lifetime of using HD TV's for PC screens due to minimal funds and living space, ProperDim feels like home to me. If you like ProperDim too, help spread the word and save another pair of eyeballs by telling a friend! I hope you have an awesome day/existence.</i></p>
 
 ## Shameless Plugs
-
+  
 <h3><p align="center">Gaming streams</h3>
 <p align="center">I stream games no one cares about to a tiny audience on Twitch & YouTube. If you like yammering people, weird games, and custom stream interactions, check me out:
 <p align="center"><img width="125" alt="crustyoldhuman avatar" src="https://github.com/user-attachments/assets/355e5690-2f06-4e8f-8d4b-176196535302" /></p>
-
 <p align="center">https://www.youtube.com/@crustyoldhuman</p>
 <p align="center">https://www.twitch.tv/crustyoldhuman</p>
+
+<h3><p align="center">ProperHush</h3>
+<p align="center">ProperDim's friendly companion. A simple audio controller for taming late-night listening in one click. Calm booming bass with Night Mode or pull quiet dialogue forward with Voice Boost, and automate both in the schedule. (Requires Equalizer APO, bundled with installer)
+<p align="center"><img width="400" src="https://github.com/user-attachments/assets/c1bc9e92-6fec-46f7-96d2-dcce73007053" /></p>
+
 <h3><p align="center">Rapt Video Player</h3>
 <p align="center">Rapt is a zero-bloat, minimalist media player designed for dark-room viewing, featuring dynamic ambient edge-glow, a tasteful audio visualizer, custom draggable subtitles, and instant hardware upscaling. It's entirely local and privacy-respecting, and can be downloaded and ran offline, or you can bookmark the live github url below. 
-
-<p align="center"><img width="400" src="https://github.com/user-attachments/assets/5895bbe6-b3ff-4b3e-b421-343e3e53a3ff" /></p>
+<p align="center"><img width="400" src="https://github.com/user-attachments/assets/ceed6421-c216-4131-8fc5-93439bd27c0c" /></p>
 <p align="center">Try it right now in your browser, no installation required: https://crustyoldhuman.github.io/Rapt/RaptVideoPlayer.html</p>
 <p align="center">GitHub page: https://github.com/crustyoldhuman/SSVidPlayer</p>
 <p align="center">Microsoft Store: https://apps.microsoft.com/detail/9P074TF9RTJ2</p>
+
 <h3><p align="center">SkyPeek</h3>
 <p align="center">A fully featured, compact, efficient, and beautiful weather app that lives right in your PCs system tray. Privacy respecting and free.
 <p align="center"><img width="400" src="https://github.com/user-attachments/assets/e8208072-1a0b-4c20-afed-74bae111e8a4" /></p>
