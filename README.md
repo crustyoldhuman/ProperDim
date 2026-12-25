@@ -111,5 +111,11 @@ The release page has two installation versions available: **Full** and **Lite**
 <p align="center">GitHub repo: https://github.com/crustyoldhuman/SkyPeek</p>
 <p align="center">Microsoft Store: https://apps.microsoft.com/detail/9pk6cb35bsgd</p>
 
+<h3><p align="center">Android Apps</p></h3>
+
+* **📡ReadyRadar:** A highly polished and immediate radar app covering all 50 states in USA. Simple to use, lightning fast, free, no sign ups, no API keys, and advanced features. For Android 10 and up.
+  * GitHub: https://github.com/crustyoldhuman/ReadyRadar
+* **🎭FeelFile:** An easy way to log and track your emotions on your android phone. Features 100+ emotions, reminder alarms, trends and insights, importing/exporting, and more. For Android 10 and up.
+  * GitHub: https://github.com/crustyoldhuman/FeelFile
 ---
 *ProperDim was created with love by [crustyoldhuman](https://github.com/crustyoldhuman)*
