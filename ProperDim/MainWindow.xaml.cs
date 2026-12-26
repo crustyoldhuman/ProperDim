@@ -21,7 +21,6 @@ using System.Collections.ObjectModel;
 using System.Diagnostics;
 using System.Linq;
 using System.Runtime.InteropServices;
-using System.Text.RegularExpressions;
 using System.Windows;
 using System.Windows.Interop;
 using System.Windows.Media;
@@ -33,10 +32,6 @@ namespace ProperDim
 {
 	public partial class MainWindow : Window
 	{
-#pragma warning disable SYSLIB1045 // Regex source generators can fail in WPF code-behind
-		private static readonly Regex _parenthesesRegex = new(@"\(([^)]*)\)", RegexOptions.Compiled);
-#pragma warning restore SYSLIB1045
-
 		public event Action<double> GlobalBrightnessChanged;
 		public event Action ScheduleTriggered;
 		public event Action ScheduleEvaluated;
@@ -56,26 +51,10 @@ namespace ProperDim
 		private readonly HardwareGammaService _gammaService;
 		private DateTime _lastHotkeyTime = DateTime.MinValue;
 
-		// OPTIMIZATION: Static keyword list to avoid reallocation
-		private static readonly string[] _virtualKeywords = [
-			"indirect", "virtual", "mirror", "spacedesk", "displaylink", "iddsample",
-			"superdisplay", "parsec", "duet", "splashtop", "airdisplay", "idisplay",
-			"twomon", "wired xdisplay", "luna", "amyuni", "spacedisplay",
-			"secondscreen", "miracast", "project", "rdp", "citrix", "vmware",
-			"vnc", "remotedisplay", "usb", "widi", "wifi", "root", "umb"
-		];
-
 		// --- MONITOR TRACKING ---
-		public event Action MonitorsChanged;
 		public class MonitorContext
 		{
-			public IntPtr Handle { get; set; }
 			public string DeviceName { get; set; }
-			public string FriendlyName { get; set; }
-			public double LastAppliedGamma { get; set; } = -1;
-			public RectStruct Bounds { get; set; }
-			public bool GammaSupported { get; set; } = true;
-			public bool IsPrimary { get; set; } = false;
 			public bool IsHdrEnabled { get; set; } = false;
 		}
 
@@ -154,70 +133,6 @@ namespace ProperDim
 			RefreshMonitors();
 
 			EvaluateMissedSchedules(animate: true, durationMs: 1500);
-		}
-
-		private static bool IsVirtualDisplay(params string[] hardwareStrings)
-		{
-			return _virtualKeywords.Any(keyword =>
-				hardwareStrings.Any(hw => !string.IsNullOrEmpty(hw) && hw.Contains(keyword, StringComparison.OrdinalIgnoreCase)));
-		}
-
-		private static string GetMonitorFriendlyName(string deviceName, DISPLAYCONFIG_PATH_INFO[] paths, uint pathCount, out string devicePath)
-		{
-			devicePath = "";
-			string resultName = "Display";
-			if (paths == null) return resultName;
-
-			try
-			{
-				for (int i = 0; i < pathCount; i++)
-				{
-					var sourceName = new DISPLAYCONFIG_SOURCE_DEVICE_NAME();
-					sourceName.header.type = DISPLAYCONFIG_DEVICE_INFO_GET_SOURCE_NAME;
-					sourceName.header.size = (uint)Marshal.SizeOf<DISPLAYCONFIG_SOURCE_DEVICE_NAME>();
-					sourceName.header.adapterId = paths[i].sourceInfo.adapterId;
-					sourceName.header.id = paths[i].sourceInfo.id;
-
-					if (DisplayConfigGetDeviceInfo(ref sourceName) == 0)
-					{
-						if (sourceName.viewGdiDeviceName == deviceName)
-						{
-							var targetName = new DISPLAYCONFIG_TARGET_DEVICE_NAME();
-							targetName.header.type = DISPLAYCONFIG_DEVICE_INFO_GET_TARGET_NAME;
-							targetName.header.size = (uint)Marshal.SizeOf<DISPLAYCONFIG_TARGET_DEVICE_NAME>();
-							targetName.header.adapterId = paths[i].targetInfo.adapterId;
-							targetName.header.id = paths[i].targetInfo.id;
-
-							if (DisplayConfigGetDeviceInfo(ref targetName) == 0)
-							{
-								devicePath = targetName.monitorDevicePath ?? "";
-								string rawName = targetName.monitorFriendlyDeviceName;
-								if (!string.IsNullOrEmpty(rawName))
-								{
-									Match match = _parenthesesRegex.Match(rawName);
-									if (match.Success)
-									{
-										string content = match.Groups[1].Value.Trim();
-										if (!string.IsNullOrEmpty(content)) resultName = content;
-									}
-									else
-									{
-										string clean = rawName.Replace("Generic PnP Monitor", "").Replace("Generic Monitor", "").Trim();
-										resultName = string.IsNullOrEmpty(clean) ? rawName : clean;
-									}
-								}
-							}
-							break;
-						}
-					}
-				}
-			}
-			catch (Exception ex)
-			{
-				Debug.WriteLine($"Error retrieving monitor name: {ex.Message}");
-			}
-
-			return resultName;
 		}
 
 		private static bool IsMonitorHdr(string deviceName, DISPLAYCONFIG_PATH_INFO[] paths, uint pathCount)
@@ -396,51 +311,11 @@ namespace ProperDim
 
 				if (GetMonitorInfo(hMonitor, ref mi))
 				{
-					string hardwareName = GetMonitorFriendlyName(mi.szDevice, paths, pathCount, out string devicePath);
-
-					// Perform a hard API test to see if the driver has physical LUT memory
-					bool hardwareGammaSupported = HardwareGammaService.TestGammaSupport(mi.szDevice);
-
-					DISPLAY_DEVICE adapter = new() { cb = Marshal.SizeOf<DISPLAY_DEVICE>() };
-					string adapterString = "";
-					string adapterId = "";
-					string monitorString = "";
-					string monitorId = "";
-
-					if (EnumDisplayDevices(mi.szDevice, 0, ref adapter, 0))
-					{
-						adapterString = adapter.DeviceString ?? "";
-						adapterId = adapter.DeviceID ?? "";
-
-						DISPLAY_DEVICE monitor = new() { cb = Marshal.SizeOf<DISPLAY_DEVICE>() };
-						if (EnumDisplayDevices(adapter.DeviceName, 0, ref monitor, 0))
-						{
-							monitorString = monitor.DeviceString ?? "";
-							monitorId = monitor.DeviceID ?? "";
-						}
-					}
-
-					bool isVirtual = IsVirtualDisplay(mi.szDevice, hardwareName, devicePath, adapterString, adapterId, monitorString, monitorId);
-
-					if (adapterId.Contains("ROOT", StringComparison.OrdinalIgnoreCase) ||
-											monitorId.Contains("ROOT", StringComparison.OrdinalIgnoreCase) ||
-											adapterId.Contains("CITRIX", StringComparison.OrdinalIgnoreCase) ||
-											adapterId.Contains("USB", StringComparison.OrdinalIgnoreCase))
-					{
-						isVirtual = true;
-					}
-
-					bool isPrimary = (mi.dwFlags & MONITORINFOF_PRIMARY) != 0;
 					bool isHdr = IsMonitorHdr(mi.szDevice, paths, pathCount);
 
 					activeMonitors.Add(new MonitorContext
 					{
-						Handle = hMonitor,
 						DeviceName = mi.szDevice,
-						FriendlyName = hardwareName,
-						Bounds = mi.rcMonitor,
-						GammaSupported = hardwareGammaSupported && !isVirtual,
-						IsPrimary = isPrimary,
 						IsHdrEnabled = isHdr
 					});
 				}
@@ -449,13 +324,10 @@ namespace ProperDim
 
 			if (activeMonitors.Count == 0) return;
 
-			bool listChanged = false;
-
 			var toRemove = Monitors.Where(m => !activeMonitors.Any(a => a.DeviceName == m.DeviceName)).ToList();
 			foreach (var item in toRemove)
 			{
 				Monitors.Remove(item);
-				listChanged = true;
 			}
 
 			foreach (var active in activeMonitors)
@@ -464,30 +336,17 @@ namespace ProperDim
 
 				if (existing == null)
 				{
-					var newCtx = new MonitorContext
+					Monitors.Add(new MonitorContext
 					{
-						Handle = active.Handle,
 						DeviceName = active.DeviceName,
-						FriendlyName = active.FriendlyName,
-						Bounds = active.Bounds,
-						GammaSupported = active.GammaSupported,
-						IsPrimary = active.IsPrimary,
 						IsHdrEnabled = active.IsHdrEnabled
-					};
-
-					Monitors.Add(newCtx);
-					listChanged = true;
+					});
 				}
 				else
 				{
-					existing.Handle = active.Handle;
-					existing.Bounds = active.Bounds;
-					existing.GammaSupported = active.GammaSupported;
-					existing.IsPrimary = active.IsPrimary;
 					existing.IsHdrEnabled = active.IsHdrEnabled;
 				}
 			}
-			if (listChanged) MonitorsChanged?.Invoke();
 		}
 
 		// OPTIMIZATION: Parse once to dictionary, then read from it

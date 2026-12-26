@@ -45,21 +45,6 @@ public struct DISPLAYCONFIG_DEVICE_INFO_HEADER
 }
 
 [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)]
-public struct DISPLAYCONFIG_TARGET_DEVICE_NAME
-{
-	public DISPLAYCONFIG_DEVICE_INFO_HEADER header;
-	public uint flags;
-	public uint outputTechnology;
-	public ushort edidManufactureId;
-	public ushort edidProductCodeId;
-	public uint connectorInstance;
-	[MarshalAs(UnmanagedType.ByValTStr, SizeConst = 64)]
-	public string monitorFriendlyDeviceName;
-	[MarshalAs(UnmanagedType.ByValTStr, SizeConst = 128)]
-	public string monitorDevicePath;
-}
-
-[StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)]
 public struct DISPLAYCONFIG_SOURCE_DEVICE_NAME
 {
 	public DISPLAYCONFIG_DEVICE_INFO_HEADER header;
@@ -121,21 +106,6 @@ public struct RAMP
 	public ushort[] Green;
 	[MarshalAs(UnmanagedType.ByValArray, SizeConst = 256)]
 	public ushort[] Blue;
-}
-
-[StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)]
-public struct DISPLAY_DEVICE
-{
-	public int cb;
-	[MarshalAs(UnmanagedType.ByValTStr, SizeConst = 32)]
-	public string DeviceName;
-	[MarshalAs(UnmanagedType.ByValTStr, SizeConst = 128)]
-	public string DeviceString;
-	public int StateFlags;
-	[MarshalAs(UnmanagedType.ByValTStr, SizeConst = 128)]
-	public string DeviceID;
-	[MarshalAs(UnmanagedType.ByValTStr, SizeConst = 128)]
-	public string DeviceKey;
 }
 
 [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Auto)]
@@ -236,8 +206,6 @@ internal static class NativeMethods
 	public const int WM_SETTINGCHANGE = 0x001A;
 	public const uint QDC_ONLY_ACTIVE_PATHS = 0x00000002;
 	public const uint DISPLAYCONFIG_DEVICE_INFO_GET_SOURCE_NAME = 1;
-	public const uint DISPLAYCONFIG_DEVICE_INFO_GET_TARGET_NAME = 2;
-	public const int MONITORINFOF_PRIMARY = 0x00000001;
 
 	public static readonly IntPtr HWND_TOPMOST = new(-1);
 	public const uint SWP_NOMOVE = 0x0002;
@@ -258,9 +226,6 @@ internal static class NativeMethods
 
 	[DllImport("user32.dll")]
 	internal static extern int QueryDisplayConfig(uint flags, ref uint numPathArrayElements, [In, Out] DISPLAYCONFIG_PATH_INFO[] pathArray, ref uint numModeInfoArrayElements, [In, Out] DISPLAYCONFIG_MODE_INFO[] modeInfoArray, IntPtr topologyId);
-
-	[DllImport("user32.dll")]
-	internal static extern int DisplayConfigGetDeviceInfo(ref DISPLAYCONFIG_TARGET_DEVICE_NAME deviceName);
 
 	[DllImport("user32.dll")]
 	internal static extern int DisplayConfigGetDeviceInfo(ref DISPLAYCONFIG_SOURCE_DEVICE_NAME deviceName);
@@ -329,10 +294,6 @@ internal static class NativeMethods
 
 	[DllImport("user32.dll")]
 	internal static extern bool EnumDisplayMonitors(IntPtr hdc, IntPtr lprcClip, MonitorEnumDelegate lpfnEnum, IntPtr dwData);
-
-	[DllImport("user32.dll", CharSet = CharSet.Unicode)]
-	[return: MarshalAs(UnmanagedType.Bool)]
-	internal static extern bool EnumDisplayDevices(string lpDevice, uint iDevNum, ref DISPLAY_DEVICE lpDisplayDevice, uint dwFlags);
 
 	public const int WH_MOUSE_LL = 14;
 	public const int WM_MOUSEWHEEL = 0x020A;

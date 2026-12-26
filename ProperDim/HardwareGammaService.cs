@@ -78,18 +78,6 @@ public class HardwareGammaService : IDisposable
 		}
 	}
 
-	public static bool TestGammaSupport(string deviceName)
-	{
-		using SafeDcHandle dc = NativeMethods.CreateDC(null, deviceName, null, IntPtr.Zero);
-		if (!dc.IsInvalid)
-		{
-			RAMP testRamp = new() { Red = new ushort[256], Green = new ushort[256], Blue = new ushort[256] };
-			// This returns false if the driver lacks a physical Look-Up Table
-			return NativeMethods.GetDeviceGammaRamp(dc, ref testRamp);
-		}
-		return false;
-	}
-
 	public void SetGlobalMagnification(double globalBrightness)
 	{
 		double visualFactor = 1.0;
