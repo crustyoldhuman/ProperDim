@@ -30,12 +30,12 @@ ProperDim is a **100% free, open-source (GPL-3.0), offline, ad-free** Windows 10
 
 <h3 align="center">Minimum Brightness</h3>
 
-<p>In the <b>Adjust Minimum Brightness</b> window you can customize the minimum brightness value to whatever you see fit. Having a nice, dark black was important for me and the only way to ensure it was right for every screen was to allow adjustment of the minimum value. If the default setting is too bright or too dark for you, this is where you can dial it in exactly how you want it. The available minimum is *quite* dark, so be sure to take precautions against blacking out your screen by accident and enable the <b>Hotkeys</b> feature.</p>
+<p>In the <b>Adjust Minimum Brightness</b> window you can customize the minimum brightness value to whatever you see fit. Having a nice, dark black was important for me and the only way to ensure it was right for every screen was to allow adjustment of the minimum value. If the default setting is too bright or too dark for you, this is where you can dial it in exactly how you want it. The available minimum is <em>quite</em> dark, so be sure to take precautions against blacking out your screen by accident and enable the <b>Hotkeys</b> feature.</p>
 <p align="center"><img width="450" src="https://github.com/user-attachments/assets/2d922b0b-e97c-41a0-be91-47dac02134a2" /></p>
 
 <h3 align="center">Automated Schedule</h3>
 
-<p>The <b>Schedule</b> tab allows you to add events to the schedule list which will be automatically triggered when the set time comes to pass. The event list is sorted from top to bottom in chronological order, with upcoming events showing at the top and recently triggered events at the bottom. You can add new events (see next section) by pressing the "<b>+</b>" button on the top right to open the <b>Event Scheduler</b>.</p> The scheduler will fire the last unfired event on system start or awake, making it immune to missing events during shutdown or sleep periods.</p>
+<p>The <b>Schedule</b> tab allows you to add events to the schedule list which will be automatically triggered when the set time comes to pass. The event list is sorted from top to bottom in chronological order, with upcoming events showing at the top and recently triggered events at the bottom. You can add new events (see next section) by pressing the "<b>+</b>" button on the top right to open the <b>Event Scheduler</b>. The scheduler will fire the last unfired event on system start or awake, making it immune to missing events during shutdown or sleep periods.</p>
 <p align="center"><img width="450" src="https://github.com/user-attachments/assets/9f0c781a-c113-439e-9273-33f58789390f" /></p>
 
 <h3 align="center">Adding Events</h3>
@@ -75,7 +75,7 @@ ProperDim is free and open source. You can check out the legal jargon behind tha
 	<img src="https://get.microsoft.com/images/en-us%20dark.svg" width="250"/>
 </a></p>
 
-Manual Installation/Github Releases: **Full** and **Lite** Options
+Manual Installation/Github Releases: **Full**, **Lite**, & **Portable** Options
 - **Full:** The complete package including all Windows dependencies. Grab this if you don't wanna worry about anything (49.9 MB download)
 - **Lite:** Nothing but ProperDim itself (7.68 MB download)
 - **Portable:** Everything packaged in one <b>.EXE</b>, no install required (64.1 MB download)
