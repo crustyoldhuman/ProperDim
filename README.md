@@ -96,12 +96,14 @@ Manual Installation/Github Releases: **Full** and **Lite** Options
 <h3><p align="center">ProperHush</h3>
 <p align="center">ProperDim's friendly companion. A simple audio controller for taming late-night listening in one click. Calm booming bass with Night Mode or pull quiet dialogue forward with Voice Boost, and automate both in the schedule. (Requires Equalizer APO, bundled with installer)
 <p align="center"><img width="400" src="https://github.com/user-attachments/assets/c1bc9e92-6fec-46f7-96d2-dcce73007053" /></p>
+<p align="center">GitHub page: https://github.com/crustyoldhuman/ProperHush</p>
+<p align="center">Microsoft Store: https://apps.microsoft.com/detail/9mzz3rf6pcsp</p>
 
 <h3><p align="center">Rapt Video Player</h3>
 <p align="center">Rapt is a zero-bloat, minimalist media player designed for dark-room viewing, featuring dynamic ambient edge-glow, a tasteful audio visualizer, custom draggable subtitles, and instant hardware upscaling. It's entirely local and privacy-respecting, and can be downloaded and ran offline, or you can bookmark the live github url below. 
 <p align="center"><img width="400" src="https://github.com/user-attachments/assets/ceed6421-c216-4131-8fc5-93439bd27c0c" /></p>
 <p align="center">Try it right now in your browser, no installation required: https://crustyoldhuman.github.io/Rapt/RaptVideoPlayer.html</p>
-<p align="center">GitHub page: https://github.com/crustyoldhuman/SSVidPlayer</p>
+<p align="center">GitHub page: https://github.com/crustyoldhuman/Rapt</p>
 <p align="center">Microsoft Store: https://apps.microsoft.com/detail/9P074TF9RTJ2</p>
 
 <h3><p align="center">SkyPeek</h3>
