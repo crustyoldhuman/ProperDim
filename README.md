@@ -72,7 +72,12 @@ ProperDim is free and open source. You can check out the legal jargon behind tha
 - Between 7 MB and 140 MB of hard drive space, depending which installation method you use
 
 ## Installation & Download
-The release page has two installation versions available: **Full** and **Lite**
+<p align="center">
+<a href="https://apps.microsoft.com/detail/9p4lhj799hxm?referrer=appbadge&mode=full" target="_blank"  rel="noopener noreferrer">
+	<img src="https://get.microsoft.com/images/en-us%20dark.svg" width="250"/>
+</a></p>
+
+Manual Installation/Github Releases: **Full** and **Lite** Options
 - **Full:** The complete package including all Windows dependencies. Grab this if you don't wanna worry about anything (49.9 MB download)
 - **Lite:** Nothing but ProperDim itself (7.68 MB download)
 - **Portable:** Everything packaged in one <b>.EXE</b>, no install required (64.1 MB download)
@@ -81,11 +86,7 @@ The release page has two installation versions available: **Full** and **Lite**
 <h3 align="center">
   <a href="https://github.com/crustyoldhuman/ProperDim/releases"> > > > Click here to download the installer from the Releases page < < < </a>
 </h3>
-<br>
-<p><b>**Honorable mention to Chiko for the invaluable bug testing. This would def be more broken without their eye.</b></p>
-<br>
-<p align="center"><i>After a lifetime of using HD TV's for PC screens due to minimal funds and living space, ProperDim feels like home to me. If you like ProperDim too, help spread the word and save another pair of eyeballs by telling a friend! I hope you have an awesome day/existence.</i></p>
-
+    
 ## Shameless Plugs
   
 <h3><p align="center">Gaming streams</h3>
